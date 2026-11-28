@@ -1,0 +1,32 @@
+name: speech evaluation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ["results/**", "**.md", "docs/**"]
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install espeak-ng (text-to-speech for the test orders)
+        run: sudo apt-get update && sudo apt-get install -y espeak-ng
+      - name: Install Python packages (CPU only)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ hashFiles('scripts/evaluate.py') }}
+          restore-keys: hf-
+      - name: Speak, add noise, transcribe, parse, score
+        run: python scripts/evaluate.py --n 200 --llm Qwen/Qwen2.5-0.5B-Instruct --llm-conditions text,clean,0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: results/

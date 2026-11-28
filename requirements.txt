@@ -1,0 +1,6 @@
+numpy
+scipy
+faster-whisper>=1.0
+transformers>=4.44
+accelerate
+pytest
