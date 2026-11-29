@@ -1,0 +1,437 @@
+{
+  "orders": {
+    "synthetic": 200,
+    "heldout": 40
+  },
+  "speech_minutes": 22.78553541666667,
+  "audio_seconds_median": 5.53665625,
+  "asr_model": "base.en",
+  "llm_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "snr_db": [
+    20,
+    10,
+    5,
+    0
+  ],
+  "wer": {
+    "clean": 0.16366673843185095,
+    "20": 0.1491175324311801,
+    "10": 0.2252033818201287,
+    "5": 0.35640684549170576,
+    "0": 0.5357433416174975
+  },
+  "asr_ms": {
+    "clean": {
+      "median": 765.8382589999917,
+      "p95": 875.0764390999647
+    },
+    "20": {
+      "median": 761.4781710000216,
+      "p95": 887.3279403499763
+    },
+    "10": {
+      "median": 776.2767250000024,
+      "p95": 1038.3681443999703
+    },
+    "5": {
+      "median": 780.8084344999884,
+      "p95": 6910.849578999989
+    },
+    "0": {
+      "median": 806.9351120000192,
+      "p95": 12536.431940899985
+    }
+  },
+  "real_time_factor_clean": 0.13832143886483683,
+  "asr_ablation_condition_db": "5",
+  "asr_ablation": {
+    "tiny.en + menu prompt": {
+      "wer": 0.49438483120809984,
+      "asr_ms_median": 402.5782590001654,
+      "rules_exact_match": 0.17916666666666667
+    },
+    "base.en without menu prompt": {
+      "wer": 0.3965589956541822,
+      "asr_ms_median": 777.410583000119,
+      "rules_exact_match": 0.25833333333333336
+    }
+  },
+  "parsing": {
+    "text|rules|synthetic": {
+      "orders": 200,
+      "exact_match": 1.0,
+      "unit_f1": 1.0,
+      "invented_units_per_100": 0.0,
+      "offmenu_requests": 28,
+      "offmenu_kept_out": 28,
+      "offmenu_told_customer": 28,
+      "json_ok": 1.0
+    },
+    "text|rules|heldout": {
+      "orders": 40,
+      "exact_match": 0.625,
+      "unit_f1": 0.8252056277056277,
+      "invented_units_per_100": 10.0,
+      "offmenu_requests": 7,
+      "offmenu_kept_out": 7,
+      "offmenu_told_customer": 6,
+      "json_ok": 1.0
+    },
+    "text|llm|synthetic": {
+      "orders": 200,
+      "exact_match": 0.27,
+      "unit_f1": 0.5638530437141118,
+      "invented_units_per_100": 12.5,
+      "offmenu_requests": 28,
+      "offmenu_kept_out": 28,
+      "offmenu_told_customer": 27,
+      "json_ok": 0.98
+    },
+    "text|llm|heldout": {
+      "orders": 40,
+      "exact_match": 0.5,
+      "unit_f1": 0.684047619047619,
+      "invented_units_per_100": 15.0,
+      "offmenu_requests": 7,
+      "offmenu_kept_out": 7,
+      "offmenu_told_customer": 7,
+      "json_ok": 1.0
+    },
+    "clean|rules|synthetic": {
+      "orders": 200,
+      "exact_match": 0.565,
+      "unit_f1": 0.7867478354978354,
+      "invented_units_per_100": 8.0,
+      "offmenu_requests": 28,
+      "offmenu_kept_out": 28,
+      "offmenu_told_customer": 27,
+      "json_ok": 1.0
+    },
+    "clean|rules|heldout": {
+      "orders": 40,
+      "exact_match": 0.35,
+      "unit_f1": 0.6706818181818182,
+      "invented_units_per_100": 20.0,
+      "offmenu_requests": 7,
+      "offmenu_kept_out": 7,
+      "offmenu_told_customer": 6,
+      "json_ok": 1.0
+    },
+    "clean|llm|synthetic": {
+      "orders": 200,
+      "exact_match": 0.14,
+      "unit_f1": 0.46213930367877737,
+      "invented_units_per_100": 22.5,
+      "offmenu_requests": 28,
+      "offmenu_kept_out": 28,
+      "offmenu_told_customer": 25,
+      "json_ok": 0.97
+    },
+    "clean|llm|heldout": {
+      "orders": 40,
+      "exact_match": 0.25,
+      "unit_f1": 0.5306318681318681,
+      "invented_units_per_100": 27.5,
+      "offmenu_requests": 7,
+      "offmenu_kept_out": 7,
+      "offmenu_told_customer": 7,
+      "json_ok": 1.0
+    },
+    "20|rules|synthetic": {
+      "orders": 200,
+      "exact_match": 0.58,
+      "unit_f1": 0.8014033613445378,
+      "invented_units_per_100": 6.5,
+      "offmenu_requests": 28,
+      "offmenu_kept_out": 28,
+      "offmenu_told_customer": 25,
+      "json_ok": 1.0
+    },
+    "20|rules|heldout": {
+      "orders": 40,
+      "exact_match": 0.35,
+      "unit_f1": 0.6052056277056277,
+      "invented_units_per_100": 20.0,
+      "offmenu_requests": 7,
+      "offmenu_kept_out": 7,
+      "offmenu_told_customer": 6,
+      "json_ok": 1.0
+    },
+    "10|rules|synthetic": {
+      "orders": 200,
+      "exact_match": 0.48,
+      "unit_f1": 0.7361798201798202,
+      "invented_units_per_100": 12.0,
+      "offmenu_requests": 28,
+      "offmenu_kept_out": 28,
+      "offmenu_told_customer": 23,
+      "json_ok": 1.0
+    },
+    "10|rules|heldout": {
+      "orders": 40,
+      "exact_match": 0.25,
+      "unit_f1": 0.5469318181818181,
+      "invented_units_per_100": 17.5,
+      "offmenu_requests": 7,
+      "offmenu_kept_out": 7,
+      "offmenu_told_customer": 6,
+      "json_ok": 1.0
+    },
+    "5|rules|synthetic": {
+      "orders": 200,
+      "exact_match": 0.35,
+      "unit_f1": 0.6008849206349206,
+      "invented_units_per_100": 12.0,
+      "offmenu_requests": 28,
+      "offmenu_kept_out": 28,
+      "offmenu_told_customer": 23,
+      "json_ok": 1.0
+    },
+    "5|rules|heldout": {
+      "orders": 40,
+      "exact_match": 0.225,
+      "unit_f1": 0.42669372294372293,
+      "invented_units_per_100": 15.0,
+      "offmenu_requests": 7,
+      "offmenu_kept_out": 7,
+      "offmenu_told_customer": 6,
+      "json_ok": 1.0
+    },
+    "0|rules|synthetic": {
+      "orders": 200,
+      "exact_match": 0.305,
+      "unit_f1": 0.4704498556998557,
+      "invented_units_per_100": 10.5,
+      "offmenu_requests": 28,
+      "offmenu_kept_out": 28,
+      "offmenu_told_customer": 15,
+      "json_ok": 1.0
+    },
+    "0|rules|heldout": {
+      "orders": 40,
+      "exact_match": 0.175,
+      "unit_f1": 0.3594318181818182,
+      "invented_units_per_100": 17.5,
+      "offmenu_requests": 7,
+      "offmenu_kept_out": 7,
+      "offmenu_told_customer": 4,
+      "json_ok": 1.0
+    },
+    "0|llm|synthetic": {
+      "orders": 200,
+      "exact_match": 0.095,
+      "unit_f1": 0.2811333777333777,
+      "invented_units_per_100": 31.0,
+      "offmenu_requests": 28,
+      "offmenu_kept_out": 28,
+      "offmenu_told_customer": 12,
+      "json_ok": 0.95
+    },
+    "0|llm|heldout": {
+      "orders": 40,
+      "exact_match": 0.175,
+      "unit_f1": 0.3413095238095238,
+      "invented_units_per_100": 22.5,
+      "offmenu_requests": 7,
+      "offmenu_kept_out": 7,
+      "offmenu_told_customer": 5,
+      "json_ok": 0.975
+    }
+  },
+  "parse_latency": {
+    "text|rules": {
+      "parse_ms_median": 2.2252770002069155,
+      "parse_ms_p95": 4.5140672999195885
+    },
+    "text|llm": {
+      "parse_ms_median": 11344.323138000163,
+      "parse_ms_p95": 17238.73931615021
+    },
+    "clean|rules": {
+      "parse_ms_median": 2.4345115002688544,
+      "parse_ms_p95": 4.825129099526747
+    },
+    "clean|llm": {
+      "parse_ms_median": 11630.718366500332,
+      "parse_ms_p95": 19306.316056649983
+    },
+    "20|rules": {
+      "parse_ms_median": 2.4464059997626464,
+      "parse_ms_p95": 5.122266699891043
+    },
+    "10|rules": {
+      "parse_ms_median": 2.4692434999451507,
+      "parse_ms_p95": 5.2309718998912995
+    },
+    "5|rules": {
+      "parse_ms_median": 2.9111395001564233,
+      "parse_ms_p95": 6.414081549974069
+    },
+    "0|rules": {
+      "parse_ms_median": 2.8796364999834623,
+      "parse_ms_p95": 8.994777450334364
+    },
+    "0|llm": {
+      "parse_ms_median": 10055.285497499426,
+      "parse_ms_p95": 20293.91189360149
+    }
+  },
+  "end_to_end": {
+    "rules": {
+      "asr_ms_median": 765.8382589999917,
+      "asr_ms_p95": 875.0764390999647,
+      "parse_ms_median": 2.4345115002688544,
+      "parse_ms_p95": 4.825129099526747,
+      "total_ms_median_approx": 768.2727705002605
+    },
+    "llm": {
+      "asr_ms_median": 765.8382589999917,
+      "asr_ms_p95": 875.0764390999647,
+      "parse_ms_median": 11630.718366500332,
+      "parse_ms_p95": 19306.316056649983,
+      "total_ms_median_approx": 12396.556625500323
+    }
+  },
+  "llm_error_samples": [
+    {
+      "condition": "0",
+      "said": "yeah, um, I'll take two small vanilla shakes and an apple pie, uh, an onion rings, small, that's it.",
+      "heard": "and onion rings, small, that's it",
+      "llm_order": [
+        "1 x small onion rings"
+      ],
+      "gold": [
+        "1 x apple pie",
+        "1 x small onion rings",
+        "2 x small vanilla shake"
+      ]
+    },
+    {
+      "condition": "0",
+      "said": "good evening, can I please get a large iced coffee, uh, a large coke, uh, two sprites, medium, no ice, that's it.",
+      "heard": "coffee, dinner, and I believe that's our nice week I eat a lot of chocolate, stir fries, and be a little nice, and that's it.",
+      "llm_order": [],
+      "gold": [
+        "1 x large coke",
+        "1 x large iced coffee",
+        "2 x medium sprite (no ice)"
+      ]
+    },
+    {
+      "condition": "0",
+      "said": "hi, I'll have a diet coke, small, plus three large onion rings. Also two cokes, medium, and a fish sandwich, that's it.",
+      "heard": "pie, I'll have a diet coke, small, plus three large onion rings, also two coke, medium, and a fish sandwich, that's it.",
+      "llm_order": [
+        "1 x apple pie",
+        "1 x medium coke",
+        "3 x small diet coke (no ice)",
+        "2 x large onion rings"
+      ],
+      "gold": [
+        "2 x medium coke",
+        "1 x small diet coke",
+        "3 x large onion rings"
+      ]
+    },
+    {
+      "condition": "0",
+      "said": "hi, I'll have two sprites. Also a coke no ice, that's it.",
+      "heard": "pie, I can't do slides. Also a coconut ice, that's it.",
+      "llm_order": [],
+      "gold": [
+        "1 x medium coke (no ice)",
+        "2 x medium sprite"
+      ]
+    },
+    {
+      "condition": "0",
+      "said": "hi, I'll have a spicy chicken sandwich, two small iced coffees, plus three large onion rings, and three vanilla shakes, small, that's it.",
+      "heard": "i think you're gonna be a little bit more like your own.",
+      "llm_order": [],
+      "gold": [
+        "2 x small iced coffee",
+        "3 x large onion rings",
+        "1 x spicy chicken sandwich",
+        "3 x small vanilla shake"
+      ]
+    },
+    {
+      "condition": "0",
+      "said": "good evening, can I please get three large cokes, and that'll be all.",
+      "heard": "coffee, then at least get free life coats and let all be all",
+      "llm_order": [],
+      "gold": [
+        "3 x large coke"
+      ]
+    },
+    {
+      "condition": "0",
+      "said": "uh, give me a hamburger with extra cheese and no tomato and a coke, small, uh, a chicken sandwich. Actually, make the coke large.",
+      "heard": "Thank you for watching",
+      "llm_order": [],
+      "gold": [
+        "1 x chicken sandwich",
+        "1 x large coke",
+        "1 x hamburger (extra cheese, no tomato)"
+      ]
+    },
+    {
+      "condition": "0",
+      "said": "hi, can I get an onion rings, large. Also a ten piece chicken nuggets, uh, two double cheeseburgers. Actually, make the onion rings small. Thanks.",
+      "heard": "pie, can I get some onion rings, large, also a 10 piece chicken nuggets, two double cheeseburgers, actually make the onion rings small, and...",
+      "llm_order": [],
+      "gold": [
+        "1 x 10 piece chicken nuggets",
+        "2 x double cheeseburger",
+        "1 x small onion rings"
+      ]
+    },
+    {
+      "condition": "0",
+      "said": "hi, can I get a cheeseburger, uh, two large onion rings, and two vanilla shakes and a small sprite, that's it.",
+      "heard": "and chicken sandwich.",
+      "llm_order": [
+        "1 x chicken sandwich"
+      ],
+      "gold": [
+        "1 x cheeseburger",
+        "2 x large onion rings",
+        "1 x small sprite",
+        "2 x medium vanilla shake"
+      ]
+    },
+    {
+      "condition": "0",
+      "said": "good evening, can I please get two small vanilla shakes, plus a chocolate shake, large. Thanks.",
+      "heard": "You're leaving, cannot please get to do small, vanilla shakes, plus a chocolate shake, large, and...",
+      "llm_order": [],
+      "gold": [
+        "1 x large chocolate shake",
+        "2 x small vanilla shake"
+      ]
+    },
+    {
+      "condition": "0",
+      "said": "hi, can I get a small diet coke. Also a spicy chicken sandwich no tomato, and two apple pies.",
+      "heard": "berries, i like pork, i like pork, ice and chicken and a little kitty.",
+      "llm_order": [],
+      "gold": [
+        "2 x apple pie",
+        "1 x small diet coke",
+        "1 x spicy chicken sandwich (no tomato)"
+      ]
+    },
+    {
+      "condition": "0",
+      "said": "can I get a ten piece chicken nuggets, two hamburgers. Actually, no chicken nuggets, that's it.",
+      "heard": "can I get a 10 piece chicken nuggets, 2 hamburgers, actually, no chicken nuggets, that's it",
+      "llm_order": [
+        "1 x 10 piece chicken nuggets",
+        "2 x hamburger"
+      ],
+      "gold": [
+        "2 x hamburger"
+      ]
+    }
+  ]
+}

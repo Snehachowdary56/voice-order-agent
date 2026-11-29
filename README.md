@@ -31,7 +31,27 @@ The question this project answers: **how accurate and how fast is the whole pipe
   - whether off-menu requests were kept out of the order.
 - **Latency:** median and 95th percentile for each stage.
 
-Results: see [results/RESULTS.md](results/RESULTS.md) (produced by the `speech evaluation` GitHub Actions workflow).
+## Results
+
+Full tables: [results/RESULTS.md](results/RESULTS.md), produced by the `speech evaluation` GitHub Actions workflow on a CPU runner.
+
+**Test set:** 240 spoken orders, 22.8 minutes of speech: 200 generated orders and 40 hand-written ones.
+
+| | Clean speech | 10 dB noise | 0 dB noise |
+|---|---|---|---|
+| Speech-to-text word error rate | 16.4% | 22.5% | 53.6% |
+| Whole order exactly right (rule parser, generated orders) | 56.5% | 48.0% | 30.5% |
+| Off-menu requests kept off the order | 35/35 | 35/35 | 35/35 |
+
+**What I learned:**
+
+- **Speed: speech-to-text dominates.** Whisper `base.en` took a median **766 ms** per order, at a real-time factor of 0.14 (7 times faster than the audio). The rule parser added only **2.4 ms**, for about **0.77 s** in total.
+- **The small LLM was slower and less accurate on CPU.** Qwen2.5 0.5B took about **12 s** per order and got **14%** of clean spoken orders fully right, against **56.5%** for the rules. That's why the rules plus guardrails are the default. A larger or hosted model, or constrained JSON decoding, is the next thing to try.
+- **Noise hurts fast.** Below 10 dB, word errors climb from 22% to 54%, and slow outliers appear (95th percentile of 12.5 s at 0 dB).
+- **Prompting Whisper with the menu helps.** At 5 dB it cut word errors from 39.7% to 35.6%. But it sometimes inserts a menu word at the start of a quiet clip ("pie, I'll have…").
+- **`tiny.en` halves the speech-to-text time** (403 ms instead of about 780 ms), but word errors rise to 49% at 5 dB.
+- **The guardrails worked for off-menu items:** no pizza, burrito or taco ever reached an order. Misheard menu items are the remaining error: 10 units per 100 orders on clean speech were items the customer never asked for, often from a misheard word.
+- **New wording is harder.** On the 40 hand-written orders ("hold the pickles", "make that three"), the rules scored 62.5% on typed text, down from 100%. That's the case for an LLM, once it's fast and accurate enough.
 
 ## Honest limits
 
